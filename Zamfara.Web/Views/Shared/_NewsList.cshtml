@@ -1,0 +1,10 @@
+@model IReadOnlyList<NewsPost>
+<div class="bulletins">
+  @foreach (var item in Model)
+  {
+    <article>
+      <p>@item.DateText</p>
+      <div><h3>@item.Title</h3><p>@item.Body</p></div>
+    </article>
+  }
+</div>

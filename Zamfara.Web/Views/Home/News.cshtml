@@ -24,23 +24,8 @@
       }
       else
       {
-        <div class="news-grid mt-3">
-          @foreach (var n in Model.News)
-          {
-            <article class="news-card">
-              <!-- [IMAGE: @n.ImageLabel — <img src="..." alt="..." loading="lazy">] -->
-              <div class="news-img" role="img" aria-label="@n.ImageLabel">[IMAGE: @n.ImageLabel]</div>
-              <div class="news-body">
-                <p class="news-date">@n.DateText</p>
-                <h3>@n.Title</h3>
-                <p>@n.Body</p>
-              </div>
-            </article>
-          }
-        </div>
+        <partial name="_NewsList" model="Model.News" />
       }
     </div>
   </section>
-
-
 </main>

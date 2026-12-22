@@ -25,9 +25,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Favicon: dynamic data-URI SVG in the school's colors with its initial -->
-  <link rel="icon" href="@BrandUtils.FavIconUri(school)">
+  <link rel="icon" href="@(school.Slug == School.MainSlug ? "/images/crest.svg" : BrandUtils.FavIconUri(school))">
   <link rel="apple-touch-icon" href="~/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="~/css/style.css">
+  <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
   <!-- Theme variables come AFTER the stylesheet so per-school values win. -->
   <style>
     :root {
@@ -45,83 +45,64 @@
     }
   </style>
 </head>
-<body>
-
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <button class="hamburger" aria-label="Toggle navigation">
+<body class="school @(school.Slug == School.MainSlug ? "gusau" : "")">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="container mast-inner">
+      <a asp-action="Index" class="brand" aria-label="@school.Name — Home">
+        @if (school.Slug == School.MainSlug)
+        {
+          <img src="~/images/crest.svg" alt="" width="50" height="58">
+        }
+        else { <span>@school.LogoEmoji</span> }
+        @school.ShortName
+      </a>
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary">
         <span></span><span></span><span></span>
       </button>
-      <a asp-action="Index" class="logo" aria-label="@school.Name — Home">
-        <span class="logo-icon">@school.LogoEmoji</span>
-        <span class="logo-full">@school.Name</span>
-        <span class="logo-short" aria-hidden="true">@school.ShortName</span>
-      </a>
-      <nav>
-        <ul class="main-nav">
-          <li><a asp-action="Index">Home</a></li>
-          <li><a asp-action="About">About</a></li>
-          <li><a asp-action="Academics">Academics</a></li>
-          <li><a asp-action="Admissions">Admissions</a></li>
-          <li><a asp-action="News">News</a></li>
-          <li><a asp-action="Staff">Staff</a></li>
-          <li><a asp-action="Calendar">Calendar</a></li>
-          <li><a asp-action="Gallery">Gallery</a></li>
-          <li><a asp-action="Faq">FAQ</a></li>
-        </ul>
+      <nav id="primary" class="main-nav" aria-label="Main">
+        <a asp-action="Index">Home</a>
+        <a asp-action="About">About</a>
+        <a asp-action="Academics">Academics</a>
+        <a asp-action="Admissions">Admissions</a>
+        <details class="more">
+          <summary>School life</summary>
+          <div>
+            <a asp-action="News">News</a>
+            <a asp-action="Calendar">Calendar</a>
+            <a asp-action="Gallery">Gallery</a>
+            <a asp-action="Staff">Staff</a>
+          </div>
+        </details>
+        <a asp-action="Faq">FAQ</a>
       </nav>
+      <a class="contact-link" href="#contact"><partial name="_Icon" model='@("call")' /> Contact us</a>
     </div>
   </header>
-
-  @RenderBody()
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
+  <div id="content" tabindex="-1">@RenderBody()</div>
+  <footer class="school-foot" id="contact" tabindex="-1">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3>@school.Name</h3>
-          <p>@school.Address<br>@school.Location</p>
-          <p>Phone: <a href="tel:@(school.Phone.Replace(" ", ""))">@school.Phone</a><br>Email: <a href="mailto:@school.Email">@school.Email</a></p>
+      <div class="foot-grid">
+        <div>
+          <h2>@school.Name</h2>
+          <p>@school.Address</p>
         </div>
-        <div class="footer-col">
-          <h3>Office Hours</h3>
-          <ul class="hours-list">
-            <li><span class="day">Mon – Fri</span> <span class="time">8:00 AM – 4:00 PM</span></li>
-            <li><span class="day">Saturday</span> <span class="time">Closed</span></li>
-            <li><span class="day">Sunday</span> <span class="time">Closed</span></li>
-          </ul>
+        <div>
+          <h3>Contact us</h3>
+          <a href="tel:@(school.Phone.Replace(" ", ""))">@school.Phone</a>
+          <a href="mailto:@school.Email">@school.Email</a>
+          <p>Monday to Friday, 8 am – 4 pm</p>
         </div>
-        <div class="footer-col">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a asp-action="About">About Us</a></li>
-            <li><a asp-action="Academics">Academics</a></li>
-            <li><a asp-action="Admissions">Admissions</a></li>
-            <li><a asp-action="News">News</a></li>
-            <li><a asp-action="Staff">Staff</a></li>
-            <li><a asp-action="Calendar">Calendar</a></li>
-            <li><a asp-action="Gallery">Gallery</a></li>
-            <li><a asp-action="Faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>Follow Us</h3>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook">FB</a>
-            <a href="#" aria-label="Twitter">TW</a>
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="YouTube">YT</a>
-          </div>
+        <div>
+          <h3>For families</h3>
+          <a asp-action="Admissions">Admissions</a>
+          <a asp-action="Calendar">School calendar</a>
+          <a asp-action="Faq">Frequently asked questions</a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; @DateTime.Now.Year @school.Name. All rights reserved.</p>
-      </div>
+      <div class="copyright">&copy; @DateTime.Now.Year @school.ShortName <a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
-
-  <script src="~/js/main.js" defer></script>
+  <script src="~/js/main.js" asp-append-version="true" defer></script>
 </body>
 </html>

@@ -1,115 +1,47 @@
 @model HomeViewModel
 @{
     var school = Model.School;
+    var main = school.Slug == School.MainSlug;
 }
-
 <main>
-
-
-  <!-- ==================== HERO ==================== -->
-  <section class="hero">
+  <section class="welcome">
+    <img class="scene" src="~/@(main ? "images/gusau.webp" : school.CampusPhoto)" alt="" fetchpriority="high">
     <div class="container">
-      <h1>Welcome to @school.Name</h1>
-      <p>@school.Tagline</p>
-      <a asp-action="Admissions" class="btn btn-gold">Apply Now</a>
-      <a asp-action="Calendar" class="btn btn-outline-light">View School Calendar</a>
-    </div>
-  </section>
-
-  <!-- ==================== ABOUT TEASER ==================== -->
-  <section class="section">
-    <div class="container">
-      <div class="about-teaser">
-        <div class="teaser-image">
-          <img src="~/@school.CampusPhoto" alt="@school.Name campus" loading="lazy" width="1334" height="768">
-        </div>
-        <div class="teaser-text">
-          <h2>About @school.Name</h2>
-          <p>
-            Founded in @school.Established, @school.Name is a prominent public secondary
-            institution in Gusau, Zamfara State, Nigeria. The school focuses heavily
-            on the STEM pipeline, preparing students for senior secondary
-            certificates via bodies like WAEC and NECO.
-          </p>
-          <p>
-            Recently, under the administration of Governor Dauda Lawal, the
-            school underwent an extensive rehabilitation and renovation —
-            modernized classrooms, student facilities, and staff quarters,
-            plus a newly paved internal road network across the campus.
-          </p>
-          <a asp-action="About" class="btn btn-outline mt-2">Learn More About Us</a>
+      <div class="welcome-copy">
+        <div class="est">Established @school.Established</div>
+        <h1>@school.Name</h1>
+        <p>@(main ? "A public secondary school in Zamfara State, Nigeria, dedicated to science, mathematics and technology." : school.Tagline)</p>
+        <div class="choices">
+          <a asp-action="Admissions" class="action">Admissions <partial name="_Icon" model='@("next")' /></a>
+          <a asp-action="About" class="action secondary">About our school</a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ==================== HIGHLIGHT CARDS ==================== -->
-  <section class="section" style="background:#F4F5F7;">
+  <nav class="shortcuts" aria-label="School resources">
     <div class="container">
-      <h2 style="text-align:center;">Discover @school.Name</h2>
-      <p style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">Four pillars that define the @school.Name experience.</p>
-
-      <div class="highlight-grid">
-        <a asp-action="Academics" class="highlight-card">
-          <span class="card-icon">&#x1F4DA;</span>
-          <h3>Academics</h3>
-          <p>Rigorous STEM-focused curriculum with science labs, personalized learning paths, and WAEC/NECO preparation.</p>
-        </a>
-        <a asp-action="About" class="highlight-card">
-          <span class="card-icon">&#x1F3C6;</span>
-          <h3>Achievement</h3>
-          <p>Over 55 years of graduates who went on to become medical doctors, engineers, and scientists.</p>
-        </a>
-        <a asp-action="About" class="highlight-card">
-          <span class="card-icon">&#x1F91D;</span>
-          <h3>Community</h3>
-          <p>A warm, inclusive culture built on respect, service, and partnership between families and faculty.</p>
-        </a>
-        <a asp-action="Admissions" class="highlight-card">
-          <span class="card-icon">&#x1F4DD;</span>
-          <h3>Admissions</h3>
-          <p>Your journey starts here. Learn about our process, visit campus, and apply for the upcoming year.</p>
-        </a>
+      @foreach (var (destination, icon, label) in new[] { ("Calendar", "dates", "School calendar"), ("News", "news", "Latest news"), ("Gallery", "photo", "Photo gallery"), ("Faq", "faq", "FAQs") })
+      {
+        <a asp-action="@destination"><partial name="_Icon" model="icon" />@label</a>
+      }
+    </div>
+  </nav>
+  <section class="section container intro">
+    <img src="~/images/renovated-campus.jpg" width="1365" height="768" loading="lazy" alt="Renovated classrooms at @school.ShortName">
+    <div>
+      <h2>Learning at @school.ShortName</h2>
+      <p>Our students study science and mathematics as they prepare for senior secondary examinations with WAEC and NECO.</p>
+      <a asp-action="Academics" class="action secondary">Explore academics</a>
+    </div>
+  </section>
+  @if (Model.News.Count > 0)
+  {
+    <section class="bulletin section">
+      <div class="container">
+        <h2>School news</h2>
+        <partial name="_NewsList" model="Model.News" />
+        <a asp-action="News" class="action secondary">All school news</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ==================== NEWS / ANNOUNCEMENTS ==================== -->
-  <section class="section">
-    <div class="container">
-      <h2 style="text-align:center;">News &amp; Announcements</h2>
-      <p style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">Stay connected with the latest happenings around campus.</p>
-
-      <div class="news-grid">
-        @foreach (var n in Model.News)
-        {
-          <article class="news-card">
-            <!-- [IMAGE: @n.ImageLabel — <img src="..." alt="..." loading="lazy">] -->
-            <div class="news-img" role="img" aria-label="@n.ImageLabel">[IMAGE: @n.ImageLabel]</div>
-            <div class="news-body">
-              <p class="news-date">@n.DateText</p>
-              <h3>@n.Title</h3>
-              <p>@n.Body</p>
-            </div>
-          </article>
-        }
-      </div>
-
-      <p style="text-align:center; margin-top:2rem;">
-        <a asp-action="News" class="btn btn-outline">View All News</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ==================== CTA BAND ==================== -->
-  <section class="cta-band">
-    <div class="container">
-      <h2>Ready to Join the @school.Name Family?</h2>
-      <p>We'd love to meet you. Visit the school calendar or start your application today — we're here to help every step of the way.</p>
-      <a asp-action="Admissions" class="btn btn-primary">Apply Now</a>
-      <a asp-action="Calendar" class="btn btn-outline">View School Calendar</a>
-    </div>
-  </section>
-
-
+    </section>
+  }
 </main>
