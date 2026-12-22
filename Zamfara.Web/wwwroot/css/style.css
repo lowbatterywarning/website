@@ -729,6 +729,15 @@ table.cal-table {
 .est::before { content: ""; width: 2.65rem; height: 3px; background: #e6a21d; }
 .welcome h1 { font-size: clamp(3.1rem, 4.76vw, 4.5rem); line-height: 1.085; letter-spacing: -.05em; margin-bottom: .36em; }
 .welcome p { font-size: clamp(1.075rem, 1.36vw, 1.29rem); max-width: 25em; line-height: 1.55; margin-bottom: 2rem; }
+.welcome .pilot {
+  font-size: .96rem;
+  max-width: min(27em, 85%);
+  margin-top: -1rem;
+  border-left: 3px solid var(--gold);
+  padding-left: .9rem;
+  color: var(--navy);
+}
+.sample-note { max-width: 65ch; margin-bottom: 1.5rem; }
 .choices { gap: 1rem; flex-wrap: wrap; }
 .shortcuts { background: var(--navy); }
 .shortcuts .container { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 1.85rem; }

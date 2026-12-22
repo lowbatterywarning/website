@@ -77,7 +77,9 @@ public sealed class HomeController : Controller
             .Where(e => e.SchoolId == school.Id)
             .OrderBy(e => e.SortOrder)
             .ToList();
-        var upcoming = events.Where(e => e.IsFeatured).Take(4).ToList();
+        var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(1)); // West Africa Time
+        var upcoming = events.Where(e => e.IsFeatured && e.StartDate() >= today)
+            .OrderBy(e => e.StartDate()).Take(4).ToList();
         return View(new CalendarViewModel(Meta(nameof(Calendar), school), school, events, upcoming));
     }
 

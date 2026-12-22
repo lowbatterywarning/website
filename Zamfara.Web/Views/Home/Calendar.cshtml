@@ -19,8 +19,8 @@
     <div class="container content-layout">
 
       <div>
-        <h2>2026–2027 Academic Year at a Glance</h2>
-        <p>Key dates for the full school year. All dates are subject to change; please check back regularly.</p>
+        <h2>2026/2027 Academic Session</h2>
+        <p class="sample-note"><strong>Illustrative calendar.</strong> These dates are examples. Please <a href="#contact">contact the school office</a> to confirm term dates and examinations.</p>
 
         <div class="table-wrapper mt-3">
           <table class="cal-table">
@@ -46,37 +46,19 @@
           </table>
         </div>
 
-        <h2 class="mt-5">Upcoming Events</h2>
-
-        <ul class="event-list">
-          @foreach (var e in Model.Upcoming)
-          {
-            <li class="event-item">
-              <div class="event-date">
-                <span class="day">@e.DayText</span>
-                <span class="month">@e.MonthText</span>
-              </div>
-              <div>
-                <strong>@e.Title</strong>
-                <p style="margin:0; font-size:0.9rem;">@(e.FeaturedText ?? e.Details)</p>
-              </div>
-            </li>
-          }
-        </ul>
       </div>
 
-      <!-- Sidebar -->
       <aside class="sidebar">
-        <h3 class="mt-3">Key Dates Summary</h3>
-        <ul style="font-size:0.88rem;">
-          <li><strong>First Day:</strong> Aug 15, 2026</li>
-          <li><strong>Thanksgiving Break:</strong> Nov 22–26</li>
-          <li><strong>Winter Break:</strong> Dec 20 – Jan 2</li>
-          <li><strong>Spring Break:</strong> Mar 13–17</li>
-          <li><strong>Graduation:</strong> May 26, 2027</li>
-          <li><strong>Last Day:</strong> Jun 1, 2027</li>
-        </ul>
-
+        @if (Model.Upcoming.Count > 0)
+        {
+          <h3>Upcoming events (sample)</h3>
+          <ul>
+            @foreach (var e in Model.Upcoming)
+            {
+              <li><strong>@e.DateText</strong><br>@e.Title</li>
+            }
+          </ul>
+        }
         <h3 class="mt-3">Quick Links</h3>
         <ul>
           <li><a asp-action="Admissions">Admissions</a></li>

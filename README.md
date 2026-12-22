@@ -94,10 +94,12 @@ domain (the apex for GSSS). Static sitemap/robots files in `legacy-static/` are 
 | `Zamfara.Web/wwwroot/` | CSS, JavaScript, images, and search-engine files |
 | `legacy-static/` | Original static website snapshot |
 
-To change initial school branding, edit `Data/Seeder.cs`. Changes to the seed
-will not update an existing database; existing records need to be updated
-separately. Phone numbers, email addresses, social links, and much of the
-school content are still placeholders.
+To change initial school branding, edit `Data/Seeder.cs`. On existing databases, startup replaces only exact matches for the original
+GSSS news, calendar and FAQ templates with content from `Data/GusauContent.cs`.
+Edited rows and demo school data are preserved. News, staff profiles and term
+dates are illustrative. Remove sample notices when publishing verified content.
+Use day-first dates such as `14 September 2026` for upcoming events. The
+calendar uses West Africa Time and omits unrecognised dates from upcoming events.
 
 ## Docker deployment
 

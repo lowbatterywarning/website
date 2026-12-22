@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Zamfara.Web.Models;
 
 /// <summary>One row of the school calendar table.</summary>
@@ -7,8 +9,13 @@ public sealed class CalendarEvent
     public int SchoolId { get; set; }
     public School School { get; set; } = null!;
 
-    /// <summary>e.g. "Aug 15, 2026" or "Nov 22–26, 2026".</summary>
+    /// <summary>e.g. "14 September 2026".</summary>
     public string DateText { get; set; } = "";
+
+    // Older demo rows use US dates. Unrecognised dates stay in the full calendar only.
+    public DateOnly? StartDate() =>
+        DateOnly.TryParseExact(DateText, ["d MMMM yyyy", "MMM d, yyyy"],
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
 
     public string Title { get; set; } = "";
 

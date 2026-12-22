@@ -12,11 +12,11 @@ public static class SchoolPages
     {
         ["Index"] = new("{0} — Home", "{0} — A public secondary school in Gusau, Zamfara State, Nigeria, established in 1969. Dedicated to STEM education, academic excellence, and character development.", "{0} — Home", "Welcome to {0} — a public secondary school in Gusau, Zamfara State, Nigeria, founded in 1969 and dedicated to STEM education, academic excellence, and preparing students to thrive."),
         ["About"] = new("About — {0}", "About {0} — A public secondary school in Gusau, Zamfara State, Nigeria, established in 1969.", "About {0} — History & Development", "Learn about {0}, founded in 1969 in Gusau, Zamfara State — its history, STEM curriculum, and the recent rehabilitation under Governor Dauda Lawal."),
-        ["Academics"] = new("Academics — {0}", "Academics at {0} — Curriculum, programs, and student support.", "Academics at {0} — Curriculum & Programs", "Explore science, mathematics and preparation for WAEC and NECO examinations at {0}."),
-        ["Admissions"] = new("Admissions — {0}", "Admissions at {0} — Enrollment process and how to apply.", "Admissions at {0} — Apply & Visit", "Find out how to contact {0}, prepare an application and arrange a visit."),
-        ["News"] = new("News — {0}", "News and announcements from {0}.", "News — {0}", "Latest news, announcements, and happenings at {0}."),
-        ["Staff"] = new("School staff — {0}", "Contact the school office at {0} and browse sample staff profiles.", "School staff at {0}", "School office contact details and fictional staff profiles for {0}."),
-        ["Calendar"] = new("Calendar — {0}", "{0} Calendar — Upcoming events, holidays, and important dates.", "{0} Academic Calendar", "View {0}'s full academic calendar. Key dates, holidays, events, exam schedules, and important deadlines."),
+        ["Academics"] = new("Academics — {0}", "Academics at {0} — Curriculum, programmes, and student support.", "Academics at {0} — Curriculum & Programmes", "Explore science, mathematics and preparation for WAEC and NECO examinations at {0}."),
+        ["Admissions"] = new("Admissions — {0}", "Admissions at {0} — Enrolment process and how to apply.", "Admissions at {0} — Apply & Visit", "Find out how to contact {0}, prepare an application and arrange a visit."),
+        ["News"] = new("News — {0}", "Illustrative school news for {0}.", "News — {0}", "Sample news stories for {0}."),
+        ["Staff"] = new("Principal and Staff — {0}", "Contact the school office at {0} and browse sample staff profiles.", "Principal and Staff at {0}", "School office contact details and fictional staff profiles for {0}."),
+        ["Calendar"] = new("Calendar — {0}", "Illustrative calendar for the 2026/2027 academic session at {0}.", "{0} Academic Calendar", "Sample term dates and examinations for {0}."),
         ["Gallery"] = new("Gallery — {0}", "Photos of the {0} campus, facilities, and school life.", "Gallery — {0}", "Browse photos of {0} — the campus, classrooms, events, and everyday school life."),
         ["Faq"] = new("FAQ — {0}", "Frequently asked questions about {0}.", "FAQ — {0}", "Answers to frequently asked questions about {0}.")
     };

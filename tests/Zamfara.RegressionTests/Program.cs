@@ -60,6 +60,24 @@ internal static class Program
             db.CalendarEvents.Count() == 42 && db.GalleryItems.Count() == 6 && db.FaqItems.Count() == 15,
             "Retry did not seed complete content.");
         var gsss = db.Schools.Single(s => s.Slug == "gsss");
+        var demoId = db.Schools.Single(s => s.Slug == "demo-one").Id;
+        var first = db.NewsPosts.Single(n => n.SchoolId == gsss.Id && n.SortOrder == 1);
+        Check(first.Title.StartsWith("Commissioning") &&
+            db.CalendarEvents.Where(e => e.SchoolId == gsss.Id).AsEnumerable().All(e => e.StartDate().HasValue) &&
+            db.FaqItems.Any(f => f.SchoolId == gsss.Id && f.Question.Contains("JSS 1")),
+            "Fresh GSSS content was not localised.");
+
+        // Recreate two old template rows and edit just the body of the second.
+        var old = db.NewsPosts.AsNoTracking().Where(n => n.SchoolId == demoId).OrderBy(n => n.SortOrder).ToList();
+        var second = db.NewsPosts.Single(n => n.SchoolId == gsss.Id && n.SortOrder == 2);
+        for (var i = 0; i < 2; i++)
+        {
+            var row = i == 0 ? first : second;
+            old[i].Id = row.Id;
+            old[i].SchoolId = gsss.Id;
+            db.Entry(row).CurrentValues.SetValues(old[i]);
+        }
+        second.Body = "Edited by the school";
         gsss.Phone = "(555) 123-4567";
         gsss.Email = "info@school.edu";
         db.SaveChanges();
@@ -69,6 +87,12 @@ internal static class Program
         gsss = db.Schools.Single(s => s.Slug == "gsss");
         Check(gsss.Phone == "+234 905 421 7903" && gsss.Email == "zamfara.org@gmail.com",
             "Existing GSSS contacts were not updated.");
+        Seeder.Seed(db);
+        db.ChangeTracker.Clear();
+        Check(db.NewsPosts.Single(n => n.Id == first.Id).Title.StartsWith("Commissioning") &&
+            db.NewsPosts.Single(n => n.Id == second.Id).Body == "Edited by the school" &&
+            db.NewsPosts.Any(n => n.SchoolId == demoId && n.Title == "New STEM Wing Grand Opening"),
+            "Upgrade failed to distinguish original content, school edits and demo data.");
         Check(db.Schools.Count() == 3 && db.NewsPosts.Count() == 9, "Repeated seed duplicated data.");
 
         foreach (var (address, trusted) in new[]

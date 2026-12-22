@@ -10,7 +10,7 @@ public sealed class NewsPost
     public string Title { get; set; } = "";
     public string Body { get; set; } = "";
 
-    /// <summary>Human display date, e.g. "July 28, 2026".</summary>
+    /// <summary>Human display date, e.g. "28 July 2026".</summary>
     public string DateText { get; set; } = "";
 
     /// <summary>Label for the image placeholder tile, e.g. "Science lab".</summary>

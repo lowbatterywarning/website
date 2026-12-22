@@ -9,7 +9,7 @@
     var accent = BrandUtils.SafeHex(school.AccentColor, "#C9A84C");
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -71,7 +71,7 @@
             <a asp-action="News">News</a>
             <a asp-action="Calendar">Calendar</a>
             <a asp-action="Gallery">Gallery</a>
-            <a asp-action="Staff">Staff</a>
+            <a asp-action="Staff">Principal and Staff</a>
           </div>
         </details>
         <a asp-action="Faq">FAQ</a>
@@ -91,10 +91,10 @@
           <h3>Contact us</h3>
           <a href="tel:@(school.Phone.Replace(" ", ""))">@school.Phone</a>
           <a href="mailto:@school.Email">@school.Email</a>
-          <p>Monday to Friday, 8 am – 4 pm</p>
+          <p>Monday to Friday, 8:00 a.m. – 4:00 p.m.</p>
         </div>
         <div>
-          <h3>For families</h3>
+          <h3>For Parents and Guardians</h3>
           <a asp-action="Admissions">Admissions</a>
           <a asp-action="Calendar">School calendar</a>
           <a asp-action="Faq">Frequently asked questions</a>

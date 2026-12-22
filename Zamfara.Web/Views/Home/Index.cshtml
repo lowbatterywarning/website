@@ -11,6 +11,10 @@
         <div class="est">Established @school.Established</div>
         <h1>@school.Name</h1>
         <p>@(main ? "A public secondary school in Zamfara State, Nigeria, dedicated to science, mathematics and technology." : school.Tagline)</p>
+        @if (main)
+        {
+          <p class="pilot">A pilot project of the Zamfara State Ministry of Education, Science and Technology.</p>
+        }
         <div class="choices">
           <a asp-action="Admissions" class="action">Admissions <partial name="_Icon" model='@("next")' /></a>
           <a asp-action="About" class="action secondary">About our school</a>
