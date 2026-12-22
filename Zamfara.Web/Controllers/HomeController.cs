@@ -9,8 +9,7 @@ namespace Zamfara.Web.Controllers;
 
 /// <summary>
 /// Serves every school sub-site. Which school a request belongs to was
-/// resolved from the Host header by TenantMiddleware; portal requests (apex
-/// zamfara.org) render the school directory instead.
+/// resolved from the Host header by TenantMiddleware; unknown hosts render the school directory instead.
 /// </summary>
 public sealed class HomeController : Controller
 {
@@ -127,7 +126,7 @@ public sealed class HomeController : Controller
             .Select(s => new PortalSchool(
                 s,
                 liveDomain
-                    ? $"https://{s.Slug}.zamfara.org"
+                    ? s.CanonicalOrigin
                     : $"/?school={s.Slug}"))
             .ToList();
         return View("Portal", new PortalViewModel(schools));

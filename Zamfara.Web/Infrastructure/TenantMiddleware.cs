@@ -35,7 +35,7 @@ public sealed class TenantMiddleware
                     foreach (var value in parameter.Value)
                         query.Add(parameter.Key, value ?? "");
                 }
-                context.Response.Redirect($"https://{selected.Slug}.zamfara.org" +
+                context.Response.Redirect(selected.CanonicalOrigin +
                     context.Request.PathBase.ToUriComponent() +
                     context.Request.Path.ToUriComponent() + query.ToQueryString());
                 return;

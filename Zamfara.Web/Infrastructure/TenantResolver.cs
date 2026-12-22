@@ -54,22 +54,24 @@ public sealed class TenantResolver
             return _defaultSchool;
         }
 
+        if (host.Equals("zamfara.org", StringComparison.OrdinalIgnoreCase) ||
+            host.Equals("www.zamfara.org", StringComparison.OrdinalIgnoreCase))
+        {
+            return _bySlug.GetValueOrDefault(School.MainSlug);
+        }
+
         // *.zamfara.org -> first label is the school slug.
         const string domain = ".zamfara.org";
         if (host.EndsWith(domain, StringComparison.OrdinalIgnoreCase))
         {
             var slug = host[..^domain.Length];
-            if (slug.Equals("www", StringComparison.OrdinalIgnoreCase))
-            {
-                return null; // portal
-            }
             if (SlugPattern.IsMatch(slug) && _bySlug.TryGetValue(slug, out var school))
             {
                 return school;
             }
         }
 
-        // Apex domain, unknown subdomains, and direct IP access all fall back to
+        // Unknown subdomains, and direct IP access all fall back to
         // the portal directory, so unknown hosts never see an unowned site.
         return null;
     }

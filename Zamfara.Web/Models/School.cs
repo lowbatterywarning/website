@@ -8,6 +8,9 @@ namespace Zamfara.Web.Models;
 /// </summary>
 public sealed class School
 {
+    public const string MainSlug = "gsss";
+    public string CanonicalOrigin => Slug == MainSlug ? "https://zamfara.org" : $"https://{Slug}.zamfara.org";
+
     public int Id { get; set; }
 
     /// <summary>Host subdomain, e.g. "gsss". Lowercase letters, digits, hyphens.</summary>

@@ -10,7 +10,7 @@ public sealed class SearchEngineController : Controller
         ["/", "/about", "/academics", "/admissions", "/news", "/staff", "/calendar", "/gallery", "/faq"];
 
     private string Origin => HttpContext.GetSchool() is { } school
-        ? $"https://{school.Slug}.zamfara.org"
+        ? school.CanonicalOrigin
         : "https://zamfara.org";
 
     [HttpGet("/sitemap.xml")]

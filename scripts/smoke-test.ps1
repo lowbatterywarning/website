@@ -78,7 +78,7 @@ try {
         return
     }
     $pages = @('/about','/academics','/admissions','/news','/staff','/calendar','/gallery','/faq')
-    foreach ($hostName in @('zamfara.org','www.zamfara.org','unknown.zamfara.org')) {
+    foreach ($hostName in @('unknown.zamfara.org')) {
         Check-Route $hostName '/' 200 -contains 'School Directory'
         foreach ($page in $pages) {
             Check-Route $hostName $page 302 '/'
@@ -89,7 +89,13 @@ try {
         Check-Route $hostName '/missing' 404
         Check-Route $hostName '/about.html' 301 '/about'
     }
-    foreach ($hostName in @('gsss.zamfara.org','demo-one.zamfara.org','demo-two.zamfara.org','localhost')) {
+    foreach ($hostName in @('zamfara.org','www.zamfara.org','gsss.zamfara.org')) {
+        Check-Route $hostName '/' 200 -contains 'Government Science Secondary School'
+        Check-Route $hostName '/about' 200 -contains 'zamfara.org@gmail.com'
+        $html = Check-Route $hostName '/admissions' 200 -capture
+        if (![Net.WebUtility]::HtmlDecode($html).Contains('+234 905 421 7903')) { throw "Incorrect phone on $hostName" }
+    }
+    foreach ($hostName in @('zamfara.org','www.zamfara.org','gsss.zamfara.org','demo-one.zamfara.org','demo-two.zamfara.org','localhost')) {
         foreach ($page in (@('/') + $pages)) { Check-Route $hostName $page 200 }
         Check-Route $hostName '/ABOUT.HTML/' 301 '/about'
         Check-Route $hostName '/school-two/admissions' 301 '/admissions'
@@ -99,18 +105,18 @@ try {
         $sitemapBody = Check-Route $hostName '/sitemap.xml' 200 -capture
         [xml]$sitemap = $sitemapBody
         $locations = @($sitemap.urlset.url | ForEach-Object { $_.loc })
-        $portal = $hostName -in @('zamfara.org','www.zamfara.org')
-        $origin = if ($portal) { 'https://zamfara.org' } else { "https://$hostName" }
-        $expectedPaths = if ($portal) { @('/') } else { @('/') + $pages }
+        $gsss = $hostName -in @('zamfara.org','www.zamfara.org','gsss.zamfara.org')
+        $origin = if ($gsss) { 'https://zamfara.org' } else { "https://$hostName" }
+        $expectedPaths = @('/') + $pages
         $expected = @($expectedPaths | ForEach-Object { "$origin$_" })
         if (Compare-Object $expected $locations) { throw "Incorrect sitemap URLs for $hostName" }
         Check-Route $hostName '/robots.txt' 200 -contains "Sitemap: $origin/sitemap.xml"
     }
     if ($Environment -eq 'Production') {
-        Check-Route 'zamfara.org' '/about?school=gsss' 302 'https://gsss.zamfara.org/about'
+        Check-Route 'zamfara.org' '/about?school=gsss' 302 'https://zamfara.org/about'
         Check-Route 'zamfara.org' '/news?school=demo-one&search=a%20b&tag=1&tag=2' 302 'https://demo-one.zamfara.org/news?search=a%20b&tag=1&tag=2'
         Check-Route 'gsss.zamfara.org' '/about?school=demo-two' 302 'https://demo-two.zamfara.org/about'
-        Check-Route 'zamfara.org' '/about?school=invalid' 302 '/'
+        Check-Route 'zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Secondary School'
         Check-Route 'gsss.zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Secondary School'
         Check-Route 'gsss.zamfara.org' '/about' 307 'https://gsss.zamfara.org/about' -forwarded $false
     } else {

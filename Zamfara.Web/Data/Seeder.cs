@@ -7,14 +7,24 @@ namespace Zamfara.Web.Data;
 /// is empty. GSSS Gusau carries the site's real content; demo-one/demo-two
 /// are placeholder tenants so the multi-tenant plumbing can be exercised end
 /// to end (their content will be replaced by the onboarding import later).
-/// Contact details are placeholders until real ones are supplied.
+/// Existing installations also receive the GSSS contact update.
 /// </summary>
 public static class Seeder
 {
+    private const string MainPhone = "+234 905 421 7903";
+    private const string MainEmail = "zamfara.org@gmail.com";
+
     public static void Seed(ZamfaraDbContext db)
     {
         if (db.Schools.Any())
         {
+            var existing = db.Schools.SingleOrDefault(s => s.Slug == School.MainSlug);
+            if (existing != null && (existing.Phone != MainPhone || existing.Email != MainEmail))
+            {
+                existing.Phone = MainPhone;
+                existing.Email = MainEmail;
+                db.SaveChanges();
+            }
             return;
         }
 
@@ -24,7 +34,7 @@ public static class Seeder
 
         var gsss = new School
         {
-            Slug = "gsss",
+            Slug = School.MainSlug,
             Name = "Government Science Secondary School, Gusau",
             ShortName = "GSSS Gusau",
             Tagline = "Where curious minds grow, character takes root, and every student is known, challenged, and supported.",
@@ -32,8 +42,8 @@ public static class Seeder
             Location = "Gusau, Zamfara State, Nigeria",
             Lga = "Gusau",
             Address = "Gusau, Zamfara State, Nigeria",
-            Phone = "(555) 123-4567",
-            Email = "info@school.edu",
+            Phone = MainPhone,
+            Email = MainEmail,
             PrimaryColor = "#1B2A4A",
             AccentColor = "#C9A84C",
             LogoEmoji = "🎓",

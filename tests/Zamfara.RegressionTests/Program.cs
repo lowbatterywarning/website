@@ -59,7 +59,16 @@ internal static class Program
         Check(db.Schools.Count() == 3 && db.NewsPosts.Count() == 9 &&
             db.CalendarEvents.Count() == 42 && db.GalleryItems.Count() == 6 && db.FaqItems.Count() == 15,
             "Retry did not seed complete content.");
+        var gsss = db.Schools.Single(s => s.Slug == "gsss");
+        gsss.Phone = "(555) 123-4567";
+        gsss.Email = "info@school.edu";
+        db.SaveChanges();
+        db.ChangeTracker.Clear();
         Seeder.Seed(db);
+        db.ChangeTracker.Clear();
+        gsss = db.Schools.Single(s => s.Slug == "gsss");
+        Check(gsss.Phone == "+234 905 421 7903" && gsss.Email == "zamfara.org@gmail.com",
+            "Existing GSSS contacts were not updated.");
         Check(db.Schools.Count() == 3 && db.NewsPosts.Count() == 9, "Repeated seed duplicated data.");
 
         foreach (var (address, trusted) in new[]

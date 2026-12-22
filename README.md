@@ -1,6 +1,6 @@
 # Zamfara school portal — ASP.NET Core MVC
 
-An ASP.NET Core 10 MVC website with a school directory at `zamfara.org` and
+An ASP.NET Core 10 MVC website with GSSS Gusau at `zamfara.org` and
 individual school sites at `{slug}.zamfara.org`. SQLite stores school branding,
 contact details, news, calendar events, gallery items, and FAQs. The initial
 seed includes Government Science Secondary School, Gusau (`gsss`) and two demo
@@ -20,7 +20,8 @@ schools (`demo-one` and `demo-two`).
 | `/gallery` | Gallery |
 | `/faq` | FAQ |
 
-On apex, `www`, and unknown school subdomains, `/` renders the directory.
+The main domain, `www.zamfara.org` and `gsss.zamfara.org` serve GSSS Gusau.
+Unknown school subdomains still render the directory at `/`.
 School-page routes on these portal hosts redirect to `/` with HTTP 302.
 Unknown routes return 404. The error action remains available to the production
 exception handler.
@@ -28,7 +29,7 @@ exception handler.
 `localhost` and `127.*` resolve to the first seeded school. In Development,
 `?school=slug` selects another school and generated navigation links preserve
 that selection. In Production, a valid selection redirects to the school's
-canonical HTTPS subdomain, preserving the path and other query parameters.
+canonical HTTPS domain, preserving the path and other query parameters.
 Invalid production selections are ignored and the hostname resolves normally.
 
 Legacy `.html` and `/school-one|two|three` paths return permanent 301
@@ -47,7 +48,7 @@ dotnet run
 
 The development profile listens at `http://localhost:5000`. Startup creates
 `Zamfara.Web/App_Data/zamfara.db` if needed and seeds content only when the
-Schools table is empty. Set `ZAMFARA_DB_PATH` to override the database file. Relative filenames are
+Schools table is empty. Startup also synchronizes the GSSS phone and email on existing databases. Set `ZAMFARA_DB_PATH` to override the database file. Relative filenames are
 resolved under the app's content root; a bare filename such as `school.db`
 is supported. Initial school and content inserts commit in one transaction.
 There are no schema migrations or content administration UI yet.
@@ -69,7 +70,7 @@ trusted/untrusted proxy addresses.
 
 The smoke script starts the Release build on a temporary loopback port,
 uses a temporary SQLite database, then stops its process and removes its
-temporary data. It checks 149 requests in Production and 146 in Development,
+temporary data. It checks 126 requests in Production and 123 in Development,
 including portal redirects, school pages, legacy URLs, per-school sitemaps and
 robots files, query-selected navigation, rejected POST requests, and HTTPS
 redirection. `-DisableProxy` additionally verifies that the old ASP.NET proxy
@@ -78,7 +79,7 @@ these checks before publishing the container image.
 
 Sitemaps and robots files are generated per tenant. The portal sitemap lists
 its root; each school's sitemap lists its nine school pages on its canonical
-subdomain. Static sitemap/robots files in `legacy-static/` are only snapshots.
+domain (the apex for GSSS). Static sitemap/robots files in `legacy-static/` are only snapshots.
 
 ## Structure
 
