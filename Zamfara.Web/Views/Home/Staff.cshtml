@@ -1,171 +1,67 @@
 @model PageModel
-
 @{
     var school = Model.School;
+    var groups = new[]
+    {
+        (Title: "Leadership team", Members: new[]
+        {
+            ("Ibrahim Sani Maradun", "Principal", "Studied educational administration at Ahmadu Bello University, Zaria. Taught physics in Zamfara State before becoming a principal."),
+            ("Amina Yusuf Kaura", "Vice Principal, Academics", "Studied mathematics education at Usmanu Danfodiyo University, Sokoto. Coordinates teaching timetables and WAEC and NECO revision classes."),
+            ("Bashir Musa Anka", "Vice Principal, Administration", "Trained in educational management at Bayero University Kano. Oversees school records, staff duties and campus facilities."),
+            ("Hauwa Bello Shinkafi", "Vice Principal, Student Affairs", "Studied guidance and counselling at the University of Jos. Works with form teachers and parents on attendance and student welfare."),
+            ("Salisu Umar Bako", "Examinations Officer", "Studied chemistry education at Ahmadu Bello University, Zaria. Manages examination registration and practical timetables.")
+        }),
+        (Title: "Heads of department", Members: new[]
+        {
+            ("Hadiza Lawal", "English Language", "Coaches students in essay writing and public speaking."),
+            ("Kabiru Garba", "Mathematics", "Coordinates further mathematics lessons and inter-school quiz practice."),
+            ("Zainab Abdullahi", "Sciences", "Plans laboratory practicals with the biology, chemistry and physics teachers."),
+            ("Murtala Ibrahim", "Humanities", "Uses local maps and field observations to teach geography."),
+            ("Chinwe Okafor", "Vocational and Technical Studies", "Teaches technical drawing and supervises design projects."),
+            ("Safiya Ahmed", "Nigerian Languages", "Teaches Hausa language and literature, including oral poetry.")
+        }),
+        (Title: "Teaching staff", Members: new[]
+        {
+            ("Abdulrahman Isah", "Physics", "Guides students through experiments in optics and electricity."),
+            ("Fatima Shehu", "Chemistry", "Teaches titration techniques and laboratory safety."),
+            ("Maryam Usman", "Biology", "Uses plants from the school grounds to teach classification."),
+            ("Yahaya Aliyu", "Agricultural Science", "Leads practical lessons on soil types and crop production."),
+            ("Ngozi Eze", "English Language", "Runs reading groups and helps students prepare for oral English examinations."),
+            ("Auwal Danjuma", "Mathematics", "Teaches algebra and geometry to senior secondary students."),
+            ("Kehinde Adeyemi", "Computer Studies", "Teaches spreadsheet skills and introductory programming."),
+            ("Rukayya Mohammed", "Civic Education", "Organises classroom debates on citizenship and local government.")
+        })
+    };
 }
 
 <main>
-
-
-  <!-- ==================== PAGE BANNER ==================== -->
   <section class="page-banner">
     <div class="container">
-      <h1>Our Staff & Faculty</h1>
-      <p>To reach a staff member, email <a href="mailto:@school.Email">@school.Email</a> or call @school.Phone.</p>
+      <h1>School staff</h1>
+      <p>To reach a member of staff at @school.ShortName, email
+        <a href="mailto:@school.Email">@school.Email</a> or call
+        <a href="tel:@(school.Phone.Replace(" ", ""))">@school.Phone</a>.</p>
     </div>
   </section>
-
-  <!-- ==================== LEADERSHIP TEAM ==================== -->
-  <section class="section">
-    <div class="container">
-
-      <h2 style="text-align:center;">Leadership Team</h2>
-      <p style="text-align:center; max-width:600px; margin:0 auto 2rem;">
-        Experienced educators and administrators dedicated to guiding @school.Name's mission and supporting every student's journey.
-      </p>
-
-      <div class="staff-grid">
-        <div class="staff-card">
-          <!-- [IMAGE: Dr. Jane Doe headshot — <img src="images/staff/jane-doe.jpg" alt="Dr. Jane Doe, Head of School" loading="lazy">] -->
-          <div class="staff-photo" role="img" aria-label="Photo of Dr. Jane Doe, Head of School">JD</div>
-          <h3>Dr. Jane Doe</h3>
-          <p class="role">Head of School</p>
-          <p style="font-size:0.8rem; color:#888;">Ed.D., Harvard University</p>
+  <div class="section container">
+    <p><strong>Sample directory.</strong> These names and backgrounds are fictional. Please contact the school office for current staff details.</p>
+    @foreach (var group in groups)
+    {
+      <section class="mt-5">
+        <h2>@group.Title</h2>
+        <div class="staff-grid">
+          @foreach (var (name, role, background) in group.Members)
+          {
+            var initials = $"{name[0]}{name[name.LastIndexOf(' ') + 1]}";
+            <article class="staff-card">
+              <div class="staff-photo" aria-hidden="true">@initials</div>
+              <h3>@name</h3>
+              <p class="role">@role</p>
+              <p>@background</p>
+            </article>
+          }
         </div>
-        <div class="staff-card">
-          <!-- [IMAGE: John Smith headshot — <img src="images/staff/john-smith.jpg" alt="John Smith, Assistant Principal" loading="lazy">] -->
-          <div class="staff-photo" role="img" aria-label="Photo of John Smith, Assistant Principal">JS</div>
-          <h3>John Smith</h3>
-          <p class="role">Assistant Principal</p>
-          <p style="font-size:0.8rem; color:#888;">M.Ed., Stanford University</p>
-        </div>
-        <div class="staff-card">
-          <!-- [IMAGE: Maria Rodriguez headshot — <img src="images/staff/maria-rodriguez.jpg" alt="Maria Rodriguez, Academic Dean" loading="lazy">] -->
-          <div class="staff-photo" role="img" aria-label="Photo of Maria Rodriguez, Academic Dean">MR</div>
-          <h3>Maria Rodriguez</h3>
-          <p class="role">Academic Dean</p>
-          <p style="font-size:0.8rem; color:#888;">Ph.D., UC Berkeley</p>
-        </div>
-        <div class="staff-card">
-          <!-- [IMAGE: David Williams headshot — <img src="images/staff/david-williams.jpg" alt="David Williams, Director of Admissions" loading="lazy">] -->
-          <div class="staff-photo" role="img" aria-label="Photo of David Williams, Director of Admissions">DW</div>
-          <h3>David Williams</h3>
-          <p class="role">Director of Admissions</p>
-          <p style="font-size:0.8rem; color:#888;">M.A., Columbia University</p>
-        </div>
-        <div class="staff-card">
-          <!-- [IMAGE: Karen Lewis headshot — <img src="images/staff/karen-lewis.jpg" alt="Karen Lewis, Director of Student Services" loading="lazy">] -->
-          <div class="staff-photo" role="img" aria-label="Photo of Karen Lewis, Director of Student Services">KL</div>
-          <h3>Karen Lewis</h3>
-          <p class="role">Director of Student Services</p>
-          <p style="font-size:0.8rem; color:#888;">M.S.W., University of Michigan</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== DEPARTMENT HEADS ==================== -->
-  <section class="section" style="background:#F4F5F7;">
-    <div class="container">
-
-      <h2 style="text-align:center;">Department Chairs</h2>
-      <p style="text-align:center; max-width:600px; margin:0 auto 2rem;">
-        Department leaders who shape curriculum, mentor faculty, and ensure academic excellence across every discipline.
-      </p>
-
-      <div class="staff-grid">
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Sarah Bennett, English Department Chair">SB</div>
-          <h3>Sarah Bennett</h3>
-          <p class="role">English Department Chair</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Robert Chen, Mathematics Department Chair">RC</div>
-          <h3>Robert Chen</h3>
-          <p class="role">Mathematics Department Chair</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Lisa Thompson, Science & STEM Coordinator">LT</div>
-          <h3>Lisa Thompson</h3>
-          <p class="role">Science & STEM Coordinator</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Michael Patel, Social Studies Department Chair">MP</div>
-          <h3>Michael Patel</h3>
-          <p class="role">Social Studies Department Chair</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Angela Kim, Music & Performing Arts Chair">AK</div>
-          <h3>Angela Kim</h3>
-          <p class="role">Music & Performing Arts Chair</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Carlos Rivera, World Languages Chair">CR</div>
-          <h3>Carlos Rivera</h3>
-          <p class="role">World Languages Chair</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TEACHING FACULTY ==================== -->
-  <section class="section">
-    <div class="container">
-
-      <h2 style="text-align:center;">Teaching Faculty</h2>
-      <p style="text-align:center; max-width:600px; margin:0 auto 2rem;">
-        Passionate educators who bring subjects to life and mentor students inside and outside the classroom.
-      </p>
-
-      <div class="staff-grid">
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Emily Grant, Visual Arts Teacher">EG</div>
-          <h3>Emily Grant</h3>
-          <p class="role">Visual Arts, Upper School</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of James Turner, Physical Education Teacher">JT</div>
-          <h3>James Turner</h3>
-          <p class="role">Physical Education, K-12</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Nancy Howard, English Teacher">NH</div>
-          <h3>Nancy Howard</h3>
-          <p class="role">English, Middle School</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Paul Torres, Biology Teacher">PT</div>
-          <h3>Paul Torres</h3>
-          <p class="role">Biology & Environmental Science</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Rachel Brown, Grade 2 Lead Teacher">RB</div>
-          <h3>Rachel Brown</h3>
-          <p class="role">Grade 2 Lead Teacher</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Daniel Morrison, History Teacher">DM</div>
-          <h3>Daniel Morrison</h3>
-          <p class="role">History, Upper School</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Susan Lee, Computer Science Teacher">SL</div>
-          <h3>Susan Lee</h3>
-          <p class="role">Computer Science & Robotics</p>
-        </div>
-        <div class="staff-card">
-          <div class="staff-photo" role="img" aria-label="Photo of Thomas Foster, Grade 5 Lead Teacher">TF</div>
-          <h3>Thomas Foster</h3>
-          <p class="role">Grade 5 Lead Teacher</p>
-        </div>
-      </div>
-
-      <p style="text-align:center; margin-top:2rem;">
-        <em>Additional faculty in French, Mandarin, library sciences, and learning support complete our talented team of over 60 educators.</em>
-      </p>
-
-    </div>
-  </section>
-
-
+      </section>
+    }
+  </div>
 </main>
