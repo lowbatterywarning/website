@@ -850,3 +850,5 @@ main p a, .sidebar a { text-decoration: underline; text-underline-offset: .2em; 
   html { scroll-behavior: auto; }
   a, .faq-item summary::after { transition: none; }
 }
+
+.school-address { white-space: pre-line; }

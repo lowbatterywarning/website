@@ -12,6 +12,7 @@ namespace Zamfara.Web.Data;
 public static class Seeder
 {
     private const string MainPhone = "+234 905 421 7903";
+    private const string MainAddress = "P.M.B 1017,\nGada Biyu (along Sokoto Road),\nGusau, Zamfara State";
     private const string MainEmail = "zamfara.org@gmail.com";
 
     public static void Seed(ZamfaraDbContext db)
@@ -23,6 +24,7 @@ public static class Seeder
             {
                 existing.Phone = MainPhone;
                 existing.Email = MainEmail;
+                existing.Address = MainAddress;
                 var id = existing.Id;
                 Upgrade(db, db.NewsPosts.Where(n => n.SchoolId == id), DemoNews(id), GusauContent.News(id));
                 Upgrade(db, db.CalendarEvents.Where(e => e.SchoolId == id), DemoEvents(id), GusauContent.Events(id));
@@ -45,7 +47,7 @@ public static class Seeder
             Established = "1969",
             Location = "Gusau, Zamfara State, Nigeria",
             Lga = "Gusau",
-            Address = "Gusau, Zamfara State, Nigeria",
+            Address = MainAddress,
             Phone = MainPhone,
             Email = MainEmail,
             PrimaryColor = "#1B2A4A",
