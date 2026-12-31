@@ -5,7 +5,7 @@
 
    The brand colors are CSS variables: every school sets its own palette
    via an inline :root block emitted by the layout. The values below are
-   the default (Government Science Academy, Gusau) palette.
+   the default (Government Science Secondary School, Gusau) palette.
    ============================================================ */
 
 :root {
@@ -16,7 +16,7 @@
   --gold-light: #d4b85c;
   --gold-dark: #b39235;
   --gold-rgb: 201, 168, 76;
-  /* Accessible accent text (default GSA palette; per-school values override
+  /* Accessible accent text (default GSSS palette; per-school values override
      via the layout's inline :root). All >= 4.5:1 against their backgrounds. */
   --gold-text: #CBAB51;
   --gold-btn-text: #1B2A4A;

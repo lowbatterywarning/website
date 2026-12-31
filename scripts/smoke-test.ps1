@@ -90,7 +90,7 @@ try {
         Check-Route $hostName '/about.html' 301 '/about'
     }
     foreach ($hostName in @('zamfara.org','www.zamfara.org','gsss.zamfara.org')) {
-        Check-Route $hostName '/' 200 -contains 'Government Science Academy, Gusau'
+        Check-Route $hostName '/' 200 -contains 'Government Science Secondary School, Gusau'
         Check-Route $hostName '/about' 200 -contains 'zamfara.org@gmail.com'
         $html = Check-Route $hostName '/admissions' 200 -capture
         if (![Net.WebUtility]::HtmlDecode($html).Contains('+234 905 421 7903')) { throw "Incorrect phone on $hostName" }
@@ -116,14 +116,14 @@ try {
         Check-Route 'zamfara.org' '/about?school=gsss' 302 'https://zamfara.org/about'
         Check-Route 'zamfara.org' '/news?school=demo-one&search=a%20b&tag=1&tag=2' 302 'https://demo-one.zamfara.org/news?search=a%20b&tag=1&tag=2'
         Check-Route 'gsss.zamfara.org' '/about?school=demo-two' 302 'https://demo-two.zamfara.org/about'
-        Check-Route 'zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Academy, Gusau'
-        Check-Route 'gsss.zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Academy, Gusau'
+        Check-Route 'zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Secondary School, Gusau'
+        Check-Route 'gsss.zamfara.org' '/about?school=invalid' 200 -contains 'Government Science Secondary School, Gusau'
         Check-Route 'gsss.zamfara.org' '/about' 307 'https://gsss.zamfara.org/about' -forwarded $false
     } else {
         $selectedHomeHtml = Check-Route 'localhost' '/?school=demo-one' 200 -contains 'Demo Science Secondary School' -capture
         if ($selectedHomeHtml -notmatch 'href="/about\?school=demo-one"') { throw 'Development navigation dropped the selected school.' }
         Check-Route 'localhost' '/about?school=demo-one' 200 -contains 'Demo Science Secondary School'
-        Check-Route 'zamfara.org' '/about?school=gsss' 200 -contains 'Government Science Academy, Gusau'
+        Check-Route 'zamfara.org' '/about?school=gsss' 200 -contains 'Government Science Secondary School, Gusau'
     }
     Check-Route 'zamfara.org' '/about' 405 -method 'POST'
     Write-Host "Passed $count route checks in $Environment with a temporary SQLite database."

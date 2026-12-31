@@ -4,8 +4,8 @@ namespace Zamfara.Web.Models;
 // Returning principals have separate tenures.
 public static class AcademyProfile
 {
-    public const string Name = "Government Science Academy, Gusau";
-    public const string ShortName = "GSA Gusau";
+    public const string Name = "Government Science Secondary School, Gusau";
+    public const string ShortName = "GSSS Gusau";
     public const string Established = "May 1967";
     public const int TeachingStaff = 74;
     public const int OtherStaff = 21;

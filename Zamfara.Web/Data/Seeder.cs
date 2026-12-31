@@ -4,10 +4,10 @@ namespace Zamfara.Web.Data;
 
 /// <summary>
 /// Idempotent seed: runs at startup and only inserts when the Schools table
-/// is empty. GSA Gusau carries the site's real content; demo-one/demo-two
+/// is empty. GSSS Gusau carries the site's real content; demo-one/demo-two
 /// are placeholder tenants so the multi-tenant plumbing can be exercised end
 /// to end (their content will be replaced by the onboarding import later).
-/// Existing installations also receive GSA contact and template content updates.
+/// Existing installations also receive GSSS contact and template content updates.
 /// </summary>
 public static class Seeder
 {
@@ -139,7 +139,7 @@ public static class Seeder
         }
     }
 
-    // These demo fixtures also identify the original GSA placeholders on existing volumes.
+    // These demo fixtures also identify the original GSSS placeholders on existing volumes.
     private static NewsPost[] DemoNews(int schoolId) =>
     [
         new NewsPost { SchoolId = schoolId, Title = "New STEM Wing Grand Opening", Body = "Our state-of-the-art science and technology wing opens this fall, featuring wet labs, a makerspace, and a rooftop greenhouse.", DateText = "July 28, 2026", ImageLabel = "Science lab", SortOrder = 1 },

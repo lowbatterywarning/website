@@ -16,10 +16,10 @@ public sealed class School
     /// <summary>Host subdomain, e.g. "gsss". Lowercase letters, digits, hyphens.</summary>
     public string Slug { get; set; } = "";
 
-    /// <summary>Full display name, e.g. "Government Science Academy, Gusau".</summary>
+    /// <summary>Full display name, e.g. "Government Science Secondary School, Gusau".</summary>
     public string Name { get; set; } = "";
 
-    /// <summary>Compact name for narrow screens, e.g. "GSA Gusau".</summary>
+    /// <summary>Compact name for narrow screens, e.g. "GSSS Gusau".</summary>
     public string ShortName { get; set; } = "";
 
     /// <summary>Hero tagline shown on the home page.</summary>

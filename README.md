@@ -1,9 +1,9 @@
 # Zamfara school portal — ASP.NET Core MVC
 
-An ASP.NET Core 10 MVC website with GSA Gusau at `zamfara.org` and
+An ASP.NET Core 10 MVC website with GSSS Gusau at `zamfara.org` and
 individual school sites at `{slug}.zamfara.org`. SQLite stores school branding,
 contact details, news, calendar events, gallery items, and FAQs. The initial
-seed includes Government Science Academy, Gusau (`gsss`) and two demo
+seed includes Government Science Secondary School, Gusau (`gsss`) and two demo
 schools (`demo-one` and `demo-two`).
 
 ## Routes and tenants
@@ -20,7 +20,7 @@ schools (`demo-one` and `demo-two`).
 | `/gallery` | Gallery |
 | `/faq` | FAQ |
 
-The main domain, `www.zamfara.org` and `gsss.zamfara.org` serve GSA Gusau.
+The main domain, `www.zamfara.org` and `gsss.zamfara.org` serve GSSS Gusau.
 Unknown school subdomains still render the directory at `/`.
 School-page routes on these portal hosts redirect to `/` with HTTP 302.
 Unknown routes return 404. The error action remains available to the production
@@ -48,7 +48,7 @@ dotnet run
 
 The development profile listens at `http://localhost:5000`. Startup creates
 `Zamfara.Web/App_Data/zamfara.db` if needed and seeds content only when the
-Schools table is empty. Startup also synchronizes the GSA name, founding date and contact details on existing databases. Set `ZAMFARA_DB_PATH` to override the database file. Relative filenames are
+Schools table is empty. Startup also synchronizes the GSSS name, founding date and contact details on existing databases. Set `ZAMFARA_DB_PATH` to override the database file. Relative filenames are
 resolved under the app's content root; a bare filename such as `school.db`
 is supported. Initial school and content inserts commit in one transaction.
 There are no schema migrations or content administration UI yet.
@@ -79,7 +79,7 @@ these checks before publishing the container image.
 
 Sitemaps and robots files are generated per tenant. The portal sitemap lists
 its root; each school's sitemap lists its nine school pages on its canonical
-domain (the apex for GSA). Static sitemap/robots files in `legacy-static/` are only snapshots.
+domain (the apex for GSSS). Static sitemap/robots files in `legacy-static/` are only snapshots.
 
 ## Structure
 
@@ -95,7 +95,7 @@ domain (the apex for GSA). Static sitemap/robots files in `legacy-static/` are o
 | `legacy-static/` | Original static website snapshot |
 
 To change initial school branding, edit `Data/Seeder.cs`. On existing databases, startup replaces only exact matches for the original
-GSA news, calendar and FAQ templates with content from `Data/GusauContent.cs`.
+GSSS news, calendar and FAQ templates with content from `Data/GusauContent.cs`.
 Edited rows and demo school data are preserved. News and term
 dates are illustrative. Remove sample notices when publishing verified content.
 Use day-first dates such as `14 September 2026` for upcoming events. The
