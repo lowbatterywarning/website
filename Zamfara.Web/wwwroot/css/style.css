@@ -5,7 +5,7 @@
 
    The brand colors are CSS variables: every school sets its own palette
    via an inline :root block emitted by the layout. The values below are
-   the default (Government Science Secondary School, Gusau) palette.
+   the default (Government Science Academy, Gusau) palette.
    ============================================================ */
 
 :root {
@@ -16,7 +16,7 @@
   --gold-light: #d4b85c;
   --gold-dark: #b39235;
   --gold-rgb: 201, 168, 76;
-  /* Accessible accent text (default GSSS palette; per-school values override
+  /* Accessible accent text (default GSA palette; per-school values override
      via the layout's inline :root). All >= 4.5:1 against their backgrounds. */
   --gold-text: #CBAB51;
   --gold-btn-text: #1B2A4A;
@@ -852,3 +852,18 @@ main p a, .sidebar a { text-decoration: underline; text-underline-offset: .2em; 
 }
 
 .school-address { white-space: pre-line; }
+
+/* Academy records */
+.records { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.records :is(th, td) { text-align: left; padding: .8rem; border-bottom: 1px solid var(--rule); }
+.records thead { background: var(--navy); color: white; }
+.records tbody tr:nth-child(even) { background: #f3f7fb; }
+.records tfoot { font-weight: 700; background: var(--paper); }
+.counts tr > :not(:first-child) { text-align: right; }
+.archive { border-block: 1px solid var(--rule); }
+.archive summary { cursor: pointer; padding-block: 1rem; font-weight: 700; color: var(--navy); }
+@media (max-width: 640px) {
+  .records { font-size: .86rem; }
+  .records :is(th, td) { padding: .65rem .25rem; }
+  .roll th { width: 40%; }
+}

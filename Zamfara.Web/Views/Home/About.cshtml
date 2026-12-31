@@ -19,61 +19,24 @@
     <div class="container content-layout">
 
       <div>
-        <h2>Our School</h2>
-        <p>
-          @school.Name is a prominent public secondary institution in Zamfara
-          State, Nigeria, established in 1969.
-        </p>
-
-        <h2 class="mt-5">Key Details</h2>
-        <ul class="mt-3">
-          <li>
-            <strong>Address:</strong> <span class="school-address">@school.Address</span>
-          </li>
-          <li>
-            <strong>History:</strong> Founded in @school.Established.
-          </li>
-          <li>
-            <strong>Recent Developments:</strong> The school and its staff
-            quarters underwent extensive rehabilitation and renovation under the
-            administration of Governor Dauda Lawal, which included updating the
-            premises and constructing new internal road networks.
-          </li>
-          <li>
-            <strong>Notable Alumni:</strong> The institution has a long history
-            of producing graduates who pursued careers as medical doctors,
-            engineers, and scientists.
-          </li>
-          <li>
-            <strong>Curriculum:</strong> The institution focuses heavily on the
-            STEM pipeline, preparing students for senior secondary certificates
-            via bodies like WAEC and NECO.
-          </li>
-        </ul>
-
-        <img class="about-photo mt-4" src="~/images/renovated-campus.jpg" alt="The renovated school campus" loading="lazy" width="1365" height="768">
-
-        <h2 class="mt-5">Infrastructure Upgrades</h2>
-        <p class="mt-2">
-          The school underwent extensive renovation. The Zamfara State
-          government, under Governor Dauda Lawal, executed an extensive
-          rehabilitation project. This modernisation initiative fully renovated
-          the school classrooms, student facilities, and staff quarters,
-          alongside paving a newly constructed internal road network across the
-          campus.
-        </p>
-
-        <h2 class="mt-5">Our Mission</h2>
-        <p class="mt-2">
-          At @school.Name, we believe education transforms lives. Our mission is to
-          cultivate inquisitive minds, strong character, and a deep sense of purpose
-          in every student. We provide a challenging yet nurturing environment where
-          young people discover who they are and who they want to become.
-        </p>
-        <p>
-          Through science, sport and community service, students develop skills
-          for further study, work and service to their communities.
-        </p>
+        @if (school.Slug == School.MainSlug)
+        {
+          <h2>From Kotorkoshi to Gusau</h2>
+          <p>In May 1967, 36 students began lessons at Government Secondary School, Kotorkoshi. The Northern Region Government established the school to expand access to secondary education. Its first classes shared the premises of Kotorkoshi Senior Boarding Primary School.</p>
+          <p>In 1971, the school moved to Gada Biyu, along Sokoto Road in Gusau. The new campus had classrooms, laboratories, a dining hall and student hostels.</p>
+          <p>Following the change of government in 1979, the Science and Technical Education Board of the former Sokoto State converted the school into a specialist science institution. At the time, admission required a pass in the Special Science Examination.</p>
+          <img class="about-photo mt-4" src="~/images/renovated-campus.jpg" alt="Renovated classrooms at @school.ShortName" loading="lazy" width="1365" height="768">
+          <h2 class="mt-5">Our mission</h2>
+          <p>We prepare students for skilled work in every field, so they can serve Zamfara State and Nigeria.</p>
+          <h2 class="mt-5">Our vision</h2>
+          <p>We want the next generation in Zamfara State to develop modern scientific skills, good character and discipline, and to put these qualities to work in their communities.</p>
+          <partial name="_Enrolment" />
+        }
+        else
+        {
+          <h2>@school.Name</h2>
+          <p>@school.Tagline</p>
+        }
 
         <h2 class="mt-5">Core Values</h2>
         <ul class="values-grid mt-3">
@@ -100,14 +63,17 @@
       <aside class="sidebar">
         <h3>At a Glance</h3>
         <ul>
-          <li><strong>Established:</strong> 1969</li>
+          <li><strong>Established:</strong> @school.Established</li>
           <li><strong>Address:</strong> <span class="school-address">@school.Address</span></li>
-          <li><strong>Type:</strong> Public secondary institution</li>
-          <li><strong>Teaching staff:</strong> 74</li>
-          <li><strong>Other staff:</strong> 21</li>
-          <li><strong>Students:</strong> 931</li>
-          <li><strong>Focus:</strong> STEM</li>
-          <li><strong>Certificates:</strong> WAEC, NECO</li>
+          @if (school.Slug == School.MainSlug)
+          {
+            <li><strong>Type:</strong> Public secondary institution</li>
+            <li><strong>Teaching staff:</strong> @AcademyProfile.TeachingStaff</li>
+            <li><strong>Other staff:</strong> @AcademyProfile.OtherStaff</li>
+            <li><strong>Students:</strong> @AcademyProfile.Students.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) as at 19 November 2026</li>
+            <li><strong>Focus:</strong> STEM</li>
+            <li><strong>Certificates:</strong> WAEC, NECO</li>
+          }
         </ul>
         <h3 class="mt-3">Visit Us</h3>
         <p style="font-size:0.9rem;">Experience @school.Name in person. Call @school.Phone or email @school.Email to arrange a campus tour.</p>

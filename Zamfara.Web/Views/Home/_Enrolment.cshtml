@@ -1,0 +1,24 @@
+@{
+    var rows = AcademyProfile.Classes;
+    var total = AcademyProfile.Students.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+}
+<section class="mt-5">
+  <h2>Student enrolment</h2>
+  <p>As at 19 November 2026, <strong>@total students</strong> were enrolled across six classes.</p>
+  <details class="archive">
+    <summary>Enrolment by class and stream</summary>
+    <table class="records counts">
+      <caption class="visually-hidden">Student numbers by class and stream on 19 November 2026</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        @foreach (var row in rows)
+        {
+          <tr><th scope="row">@row.Class</th><td>@row.A</td><td>@row.B</td><td>@row.C</td><td>@row.D</td><td>@row.Total</td></tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Total</th><td>@rows.Sum(c => c.A)</td><td>@rows.Sum(c => c.B)</td><td>@rows.Sum(c => c.C)</td><td>@rows.Sum(c => c.D)</td><td>@total</td></tr>
+      </tfoot>
+    </table>
+  </details>
+</section>

@@ -60,6 +60,11 @@ internal static class Program
             db.CalendarEvents.Count() == 42 && db.GalleryItems.Count() == 6 && db.FaqItems.Count() == 15,
             "Retry did not seed complete content.");
         var gsss = db.Schools.Single(s => s.Slug == "gsss");
+        Check(gsss.Name == "Government Science Academy, Gusau" && gsss.ShortName == "GSA Gusau" &&
+            gsss.Established == "May 1967", "Fresh academy identity missing.");
+        gsss.Name = "Government Science Secondary School, Gusau";
+        gsss.ShortName = "GSSS Gusau";
+        gsss.Established = "1969";
         var demoId = db.Schools.Single(s => s.Slug == "demo-one").Id;
         var first = db.NewsPosts.Single(n => n.SchoolId == gsss.Id && n.SortOrder == 1);
         Check(first.Title.StartsWith("Commissioning") &&
@@ -85,6 +90,8 @@ internal static class Program
         Seeder.Seed(db);
         db.ChangeTracker.Clear();
         gsss = db.Schools.Single(s => s.Slug == "gsss");
+        Check(gsss.Name == "Government Science Academy, Gusau" && gsss.ShortName == "GSA Gusau" &&
+            gsss.Established == "May 1967", "Existing school was not renamed.");
         Check(gsss.Phone == "+234 905 421 7903" && gsss.Email == "zamfara.org@gmail.com",
             "Existing GSSS contacts were not updated.");
         Seeder.Seed(db);

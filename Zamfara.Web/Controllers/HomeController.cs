@@ -87,7 +87,8 @@ public sealed class HomeController : Controller
     {
         var school = RequireSchool();
         var items = _db.GalleryItems.AsNoTracking()
-            .Where(g => g.SchoolId == school.Id)
+            .Where(g => g.SchoolId == school.Id &&
+                (school.Slug != School.MainSlug || g.ImagePath != "images/campus.jpg"))
             .OrderBy(g => g.SortOrder)
             .ToList();
         return View(new GalleryViewModel(Meta(nameof(Gallery), school), school, items));

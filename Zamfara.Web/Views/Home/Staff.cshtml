@@ -1,26 +1,6 @@
 @model PageModel
 @{
     var school = Model.School;
-    var groups = new[]
-    {
-        (Title: "Leadership team", Members: new[]
-        {
-            ("Ibrahim Sani Maradun", "Principal", "Studied educational administration at Ahmadu Bello University, Zaria. Taught physics in Zamfara State before becoming a principal."),
-            ("Amina Yusuf Kaura", "Vice Principal, Academics", "Studied mathematics education at Usmanu Danfodiyo University, Sokoto. Coordinates teaching timetables and WAEC and NECO revision classes."),
-            ("Bashir Musa Anka", "Vice Principal, Administration", "Trained in educational management at Bayero University Kano. Oversees school records, staff duties and campus facilities."),
-            ("Hauwa Bello Shinkafi", "Vice Principal, Student Affairs", "Studied guidance and counselling at the University of Jos. Works with form teachers and parents on attendance and student welfare."),
-            ("Salisu Umar Bako", "Examinations Officer", "Studied chemistry education at Ahmadu Bello University, Zaria. Manages examination registration and practical timetables.")
-        }),
-        (Title: "Heads of department", Members: new[]
-        {
-            ("Hadiza Lawal", "English Language", "Coaches students in essay writing and public speaking."),
-            ("Kabiru Garba", "Mathematics", "Coordinates further mathematics lessons and inter-school quiz practice."),
-            ("Zainab Abdullahi", "Sciences", "Plans laboratory practicals with the biology, chemistry and physics teachers."),
-            ("Murtala Ibrahim", "Humanities", "Uses local maps and field observations to teach geography."),
-            ("Chinwe Okafor", "Vocational and Technical Studies", "Teaches technical drawing and supervises design projects."),
-            ("Safiya Ahmed", "Nigerian Languages", "Teaches Hausa language and literature, including oral poetry.")
-        })
-    };
 }
 
 <main>
@@ -32,24 +12,33 @@
         <a href="tel:@(school.Phone.Replace(" ", ""))">@school.Phone</a>.</p>
     </div>
   </section>
-  <div class="section container">
-    @foreach (var group in groups)
-    {
-      <section class="mt-5">
-        <h2>@group.Title</h2>
-        <div class="staff-grid">
-          @foreach (var (name, role, background) in group.Members)
+  @if (school.Slug == School.MainSlug)
+  {
+    var principal = AcademyProfile.Principals[^1];
+    <section class="section container content-layout">
+      <div>
+        <h2>@principal.Name</h2>
+        <p>Principal since @principal.From</p>
+        <h2 class="mt-5">Principals’ Roll of Honour</h2>
+        <p>The roll records each term of office, including principals who returned to serve a second time.</p>
+        <table class="records roll">
+          <caption class="visually-hidden">Principals from May 1967 to the present</caption>
+          <thead><tr><th scope="col">Principal</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
+          <tbody>
+          @foreach (var term in AcademyProfile.Principals)
           {
-            var initials = $"{name[0]}{name[name.LastIndexOf(' ') + 1]}";
-            <article class="staff-card">
-              <div class="staff-photo" aria-hidden="true">@initials</div>
-              <h3>@name</h3>
-              <p class="role">@role</p>
-              <p>@background</p>
-            </article>
+            <tr><th scope="row">@term.Name</th><td>@term.From</td><td>@term.To</td></tr>
           }
-        </div>
-      </section>
-    }
-  </div>
+          </tbody>
+        </table>
+      </div>
+      <aside class="sidebar">
+        <h3>School staff</h3>
+        <ul>
+          <li>Teaching staff <strong>@AcademyProfile.TeachingStaff</strong></li>
+          <li>Other staff <strong>@AcademyProfile.OtherStaff</strong></li>
+        </ul>
+      </aside>
+    </section>
+  }
 </main>

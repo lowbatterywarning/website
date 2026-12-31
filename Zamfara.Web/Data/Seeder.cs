@@ -4,10 +4,10 @@ namespace Zamfara.Web.Data;
 
 /// <summary>
 /// Idempotent seed: runs at startup and only inserts when the Schools table
-/// is empty. GSSS Gusau carries the site's real content; demo-one/demo-two
+/// is empty. GSA Gusau carries the site's real content; demo-one/demo-two
 /// are placeholder tenants so the multi-tenant plumbing can be exercised end
 /// to end (their content will be replaced by the onboarding import later).
-/// Existing installations also receive GSSS contact and template content updates.
+/// Existing installations also receive GSA contact and template content updates.
 /// </summary>
 public static class Seeder
 {
@@ -22,6 +22,11 @@ public static class Seeder
             var existing = db.Schools.SingleOrDefault(s => s.Slug == School.MainSlug);
             if (existing != null)
             {
+                existing.Name = AcademyProfile.Name;
+                existing.ShortName = AcademyProfile.ShortName;
+                existing.Established = AcademyProfile.Established;
+                if (existing.CampusPhoto == "images/campus.jpg")
+                    existing.CampusPhoto = "images/renovated-campus.jpg";
                 existing.Phone = MainPhone;
                 existing.Email = MainEmail;
                 existing.Address = MainAddress;
@@ -41,10 +46,10 @@ public static class Seeder
         var gsss = new School
         {
             Slug = School.MainSlug,
-            Name = "Government Science Secondary School, Gusau",
-            ShortName = "GSSS Gusau",
+            Name = AcademyProfile.Name,
+            ShortName = AcademyProfile.ShortName,
             Tagline = "Where curious minds grow, character takes root, and every student is known, challenged, and supported.",
-            Established = "1969",
+            Established = AcademyProfile.Established,
             Location = "Gusau, Zamfara State, Nigeria",
             Lga = "Gusau",
             Address = MainAddress,
@@ -53,7 +58,7 @@ public static class Seeder
             PrimaryColor = "#1B2A4A",
             AccentColor = "#C9A84C",
             LogoEmoji = "🎓",
-            CampusPhoto = "images/campus.jpg",
+            CampusPhoto = "images/renovated-campus.jpg",
             SortOrder = 1
         };
 
@@ -134,7 +139,7 @@ public static class Seeder
         }
     }
 
-    // These demo fixtures also identify the original GSSS placeholders on existing volumes.
+    // These demo fixtures also identify the original GSA placeholders on existing volumes.
     private static NewsPost[] DemoNews(int schoolId) =>
     [
         new NewsPost { SchoolId = schoolId, Title = "New STEM Wing Grand Opening", Body = "Our state-of-the-art science and technology wing opens this fall, featuring wet labs, a makerspace, and a rooftop greenhouse.", DateText = "July 28, 2026", ImageLabel = "Science lab", SortOrder = 1 },
