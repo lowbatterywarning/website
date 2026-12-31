@@ -8,7 +8,6 @@ public static class AcademyProfile
     public const string ShortName = "GSSS Gusau";
     public const string Established = "May 1967";
     public const int TeachingStaff = 99;
-    public const int OtherStaff = 21;
 
     public record ClassSize(string Class, int A, int B, int C, int D)
     {
